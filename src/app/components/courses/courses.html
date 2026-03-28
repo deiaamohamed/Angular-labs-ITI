@@ -1,0 +1,56 @@
+<select class="form-select" [(ngModel)]="selectedCat">
+  @for(cat of catgories; track cat.id){
+      <option [value]=cat.id>{{cat.name}}</option>
+  }
+</select>
+<div class="container-fluid px-4 py-4" style="background: #0f1117; min-height: 100vh;">
+  <div class="row g-4">
+    @for(course of courses; track course.id; let i=$index){
+        @if(course.catId==selectedCat){
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+        <div class="course-card" [ngClass]="{'bg-warning':course.seats<=2}" >
+          <div class="card-img-wrapper">
+            <img [src]="course.imgURL" [alt]="course.title">
+            <div class="img-overlay"></div>
+            <div class="badge-seats">
+              <svg width="12" height="12" fill="none" viewBox="0 0 16 16">
+                <path d="M8 8a3 3 0 100-6 3 3 0 000 6zm-5 6a5 5 0 0110 0H3z" fill="#e2e8f0"/>
+              </svg>
+              {{ course.seats }} seats left
+            </div>
+          </div>
+          <div class="card-body-custom">
+            <h5 class="course-title">{{ course.title }}</h5>
+            <div class="instructor-row">
+              <span class="instructor-name">{{ course.instructor }}</span>
+            </div>
+            <div class="seats-bar-wrap">
+              <div class="seats-label">
+                <span>Availability</span>
+                @if(course.seats==0){
+                
+                <span style="color: red;">Course Full</span>
+
+                }
+                @else if (course.seats<=2) {
+
+                <span style="color: red;">Almost Full</span>
+
+                }
+               @else{
+                <span>{{ course.seats }} seats left</span>
+               }
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="card-footer-row">
+              <div class="price-tag"><span>EGP </span>{{ course.price }}</div>
+              <button class="enroll-btn" (click)="register(i)" [disabled]="course.seats==0">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+    }
+  </div>
+</div>
