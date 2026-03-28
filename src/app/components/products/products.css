@@ -1,0 +1,16 @@
+.products-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: flex-start;
+}
+
+.product-card {
+  width: 320px;
+  flex: 0 0 auto;
+}
+
+.product-card img {
+  height: 200px;
+  object-fit: cover;
+}
