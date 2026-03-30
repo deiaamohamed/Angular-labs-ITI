@@ -2,11 +2,15 @@ import { Component } from '@angular/core';
 import { Iproduct } from '../../models/iproduct';
 import { Icategory } from '../../models/icategory';
 import { FormsModule } from '@angular/forms';
-import { NgClass } from "@angular/common";
+import { CurrencyPipe, NgClass } from "@angular/common";
+import { Highlight } from '../../directives/highlight';
+import { ReversePipe } from '../../pipes/reverse-pipe';
+import { DisscountPipe } from '../../pipes/disscount-pipe';
+import { Disable } from "../../directives/disable";
 
 @Component({
-  selector: 'app-products',
-  imports: [FormsModule, NgClass],
+  selector: 'app-products', 
+  imports: [FormsModule, NgClass, Highlight, CurrencyPipe, ReversePipe, DisscountPipe, Disable],
   templateUrl: './products.html',
   styleUrl: './products.css',
 })
@@ -41,7 +45,7 @@ export class Products {
  {
   id: 4,
   name: 'Samsung QLED TV',
-  price: 999,
+  price: 1000,
   quantity: 1,
   imgURL: 'https://images.unsplash.com/photo-1461151304267-38535e780c79?auto=format&fit=crop&w=800&q=80',
   catId: 4

@@ -3,10 +3,11 @@ import { Icourse } from '../../models/icourse';
 import { Icateggory } from '../../models/icateggory';
 import { NgClass } from "@angular/common";
 import { FormsModule, NgForm } from '@angular/forms';
+import { Highlight } from "../../directives/highlight";
 
 @Component({
   selector: 'app-courses',
-  imports: [NgClass,FormsModule],
+  imports: [NgClass, FormsModule, Highlight],
   templateUrl: './courses.html',
   styleUrl: './courses.css',
 })
