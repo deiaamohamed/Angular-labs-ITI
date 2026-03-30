@@ -6,10 +6,11 @@ import { Footer } from './components/footer/footer';
 import { Student } from './components/student/student';
 import { Products } from "./components/products/products";
 import { Courses } from "./components/courses/courses";
+import { Orders } from "./components/orders/orders";
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Navbar, Home, Footer, Student, Products, Courses],
+  imports: [RouterOutlet, Navbar, Home, Footer, Student, Products, Courses, Orders],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

@@ -1,12 +1,13 @@
-<select class="form-select" [(ngModel)]="selectedCat" >
-  @for(cat of catgories; track cat.id){
+<select class="form-select" (change)="filter()" [(ngModel)]="selectedCat">
+        <option selected [value]=0>ALL</option>
+  @for(cat of categories; track cat.id){
       <option [value]=cat.id>{{cat.name}}</option>
   }
 </select>
 <div class="container-fluid px-4 py-4" style="background: #0f1117; min-height: 100vh;">
   <div class="row g-4">
-    @for(course of courses; track course.id; let i=$index){
-        @if(course.catId==selectedCat){
+    @for(course of fcourses; track course.id; let i=$index){
+       
       <div class="col-12 col-sm-6 col-lg-4 col-xl-3" >
         <div class="course-card"  [ngClass]="{'bg-warning':course.seats<=2}" >
           <div class="card-img-wrapper">
@@ -51,6 +52,6 @@
         </div>
       </div>
     }
-    }
+    
   </div>
 </div>
