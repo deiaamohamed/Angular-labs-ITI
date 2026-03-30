@@ -1,15 +1,7 @@
-<h3>total price is: {{totalPrice}}</h3>
-<h3>category : {{categories[selectedCatId-1].name}}</h3>
-<select class="form-select" aria-label="Default select example" [(ngModel)]="selectedCatId">
-  <option selected>Open this select menu</option>
-  @for(cat of categories; track cat.id){
-          <option [value]=cat.id>{{cat.name}}</option>
-  }
-  
-</select>
+
 <div class="products-list">
-  @for(prd of products; track prd.id){
-    @if(prd.catId==selectedCatId){
+  @for(prd of fproducts; track prd.id){
+   
         
     <div class="product-card card" [ngClass]="{'bg-warning': prd.quantity==0}" appHighlight >
       <img [src]="prd.imgURL"
@@ -46,6 +38,5 @@
         <button class="btn btn-primary btn-sm" (click)="buy(prd.price,quantity.value)" appDisable [disabled]="prd.quantity==0">Buy</button>
       </div>
     </div>
-}
   }
 </div>
